@@ -8,9 +8,11 @@
 - 电脑上用 WASD 移动，移动鼠标转头，靠近物件按 E 互动。
 - 手机上用左侧摇杆走动，滑动右侧转头，轻触提示互动。
 - 走近后轻点磁带，或对着提示按 E，翻开《磁带手记》。房间会在背后虚化。点右上角的 × 回到原处。
-- 点床上的[《纸页》](https://miantiaomian.github.io/yiting-chen-room/#book)，轻触封面打开，点右页向后翻，点左页往回翻。
+- 点床上的[《纸页》](https://miantiaomian.github.io/yiting-chen-room/#book)，轻触封面打开 30 页画稿。点右页向后翻，点左页往回翻，也可以按左右方向键。
 - 点电视下的机顶盒看[场景建模作业](https://miantiaomian.github.io/yiting-chen-room/#studies)。滚动或滑动浏览 6 张展板，点图可以放大。
 - 靠近黑猫，点「[摸摸小猫](https://miantiaomian.github.io/yiting-chen-room/#pet)」或按 E，它会仰头蹭过来。
 - 点电视上的 **Band Video** 播放 MV。也可以用方向键选择，按回车确认。点画面暂停或继续，点进度条跳转。按 Esc 或点右上角返回。
+
+房间里能收集 5 项足迹。点右上角「作品索引」还可以打开《折返》游戏小样。
 
 页面包含 Three.js，许可见 [THREE-LICENSE.txt](THREE-LICENSE.txt)。
