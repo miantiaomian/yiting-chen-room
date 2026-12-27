@@ -49,6 +49,20 @@ window.roomPlayer23=function(audio,report){
  audio.addEventListener('waiting',()=>{if(desired&&!audio.paused&&!abort){report('正在缓冲…');clearTimeout(timer);timer=setTimeout(()=>{if(desired&&audio.readyState<3)retry()},12500)}})
  audio.addEventListener('pause',()=>{if(!audio.error&&audio.paused&&!abort&&desired){desired=false;ok()}})
  return {
+  // Pickup uses the same media element but never advances the performance.
+  // Release the mute only from the seated animation cue.
+  prepare(url){
+    stop()
+    audio.muted=true
+    audio.pause()
+    source=new URL(url,document.baseURI).href
+    audio.src=url
+    audio.load()
+    if(navigator.maxTouchPoints>0&&navigator.userActivation?.isActive!==false){
+      try {audio.play()?.catch(()=>{})}catch{}finally{audio.pause()}
+    }
+    audio.currentTime=0
+  },
   start(url){
     const absolute=new URL(url,document.baseURI).href
     if(source!==absolute||audio.error||audio.getAttribute('src')===null){
