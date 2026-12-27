@@ -239,16 +239,16 @@ window.mianAtDusk=function(templates,Texture){
  for(let j of [-1,1])for(let i=0;i<68;i++)rod([1.098*j,0,(i-33.5)*.013],[j*(1.137+.012*sin(i*9)),.001,(i-33.5)*.013+.005*cos(i)],.0038,0xddad72,0,.002,5)
  end('沙发前 · 胭脂红手织地毯',2.055,.014,-.666,.028,'rug')
   // Tape, posters, newspaper, cardboard sleeves.
- function cards(n){
+ function cards(n,inset=0){
   for(let j=0;j<n;j++){
    let x=(j%3-1)*.24,y=Math.floor(j/3)*.291,side=(j%2?.93:1)
-   frame(x,y,.004*j,0,0,.112*cos(j*6.7+.5))
+   frame(x,y,inset+.0006*j,0,0,.112*cos(j*6.7+.5))
    box(0,0,0,.214*side,.268*side,.01,milk)
    decal(0,.002,.006,.202*side,.253*side,print(j%4))
    box(.006,.13*side,.008,.062,.022,.004,0xe8b676)
   }
  }
- cards(6);end('演出海报与旧照片',4.665,1.595,-.755,-PI/2)
+ cards(6,.032);end('演出海报与旧照片',4.665,1.595,-.755,-PI/2)
  cards(6);end('咖啡角 · 城市明信片',.079,1.431,-1.287,PI/2)
  for(let i of [-1,1]){rod([i*.289,.15,-.009],[i*.296,.87,-.036],.004,walnut);rod([i*.289,.15,.001],[i*.289,.15,.012],.01,brass,13);box(.296*i,.863,-.035,.052,.03,.05,oak,17)}
  box(0,0,-.016,.785,.36,.023,0x874427,17);cards(3);end('一日旅行 · 小幅照片',.085,1.46,-2.683,PI/2)
