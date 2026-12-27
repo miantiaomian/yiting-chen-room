@@ -1,12 +1,13 @@
 # Yiting Chen 的房间
 
-[走进房间](https://miantiaomian.github.io/yiting-chen-room/)　·　[翻开磁带手记](https://miantiaomian.github.io/yiting-chen-room/#tape)　·　[去咖啡角](https://miantiaomian.github.io/yiting-chen-room/#coffee)　·　[打开电视看乐队 MV](https://miantiaomian.github.io/yiting-chen-room/#tv)
+[走进房间](https://miantiaomian.github.io/yiting-chen-room/)　·　[去弹吉他](https://miantiaomian.github.io/yiting-chen-room/#guitar)　·　[翻开磁带手记](https://miantiaomian.github.io/yiting-chen-room/#tape)　·　[去咖啡角](https://miantiaomian.github.io/yiting-chen-room/#coffee)　·　[打开电视看乐队 MV](https://miantiaomian.github.io/yiting-chen-room/#tv)
 
 午后的光从窗户照进来。转一转房间，找找黑猫、吉他和床上的米白速写本。
 
 - 拖动旋转，点击房间进入漫游。点左上角的黑色电视，镜头会推近。
 - 电脑上用 WASD 移动，移动鼠标转头，靠近物件按 E 互动。
 - 手机上用左侧摇杆走动，滑动右侧转头，轻触提示互动。
+- 走到红色 Telecaster 前，按 E 或点「拿起吉他」。双手会把琴从架上拿下来，转身坐到床沿，轻扫三下弦。按空格或轻点画面可以接着弹。随时按 E、Esc 或点「放回吉他」就能回到漫游。
 - 走近后轻点磁带，或对着提示按 E，翻开《磁带手记》。打开后可以直接挑选 14 盒磁带。房间会在背后虚化。点右上角的 × 回到原处。
 - 点床上的[《设计与插画手记》](https://miantiaomian.github.io/yiting-chen-room/#book)，轻触封面打开 31 页画稿。点右页向后翻，点左页往回翻，也可以按左右方向键。
 - 点电视下的机顶盒看[场景建模作业](https://miantiaomian.github.io/yiting-chen-room/#studies)。滚动或滑动浏览 6 张展板，点图可以放大。
