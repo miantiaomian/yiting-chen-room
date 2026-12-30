@@ -266,10 +266,15 @@ window.mianAtDusk=function(templates,Texture){
  cards(6);end('咖啡角 · 城市明信片',.079,1.431,-1.287,PI/2)
  for(let i of [-1,1]){rod([i*.289,.15,-.009],[i*.296,.87,-.036],.004,walnut);rod([i*.289,.15,.001],[i*.289,.15,.012],.01,brass,13);box(.296*i,.863,-.035,.052,.03,.05,oak,17)}
  box(0,0,-.016,.785,.36,.023,0x874427,17);cards(3);end('一日旅行 · 小幅照片',.085,1.46,-2.683,PI/2)
+ const cuts30=new Map();
+ function cut30(base,name,n=0){
+   const parts=cuts30.get(base)||[];
+   parts.push([name,verts.length/3,n]);cuts30.set(base,parts)
+ }
  for(let i=0;i<4;i++){
    frame(0,.007*i,0,.23*i-.36,-PI/2)
    box(0,0,0,.18,.225,.007,milk)
-   decal(0,0,.004,.172,.22,print(i))
+   decal(0,0,.004,.172,.22,print(i));cut30('电视旁 · 音乐杂志','音乐杂志 · 第'+(i+1)+'册')
  }
  end('电视旁 · 音乐杂志',4.242,.741,-1.175,-1.51)
  function paper(i){
@@ -277,12 +282,12 @@ window.mianAtDusk=function(templates,Texture){
   box(0,0,0,.191,.241,.002,0xffe8be)
   box(-.02,.083,.002,.12,.009,.001,0x724136)
   for(let j=0;j<12;j++)box(-.006,.057-j*.01,.0018,.12+.03*cos(i+j),.002,.001,0x745a52)
-  decal(.005,-.084,.003,.097,.037,pass)
+  decal(.005,-.084,.003,.097,.037,pass);cut30('沙发边 · 改过的谱纸与票根','谱纸与票根 · '+i)
  }
  paper(1);paper(2);paper(3);end('沙发边 · 改过的谱纸与票根',1.075,.04,-2.465)
- frame(0,0,0,0,-PI/2);decal(0,0,0,.11,.043,pass)
+ frame(0,0,0,0,-PI/2);decal(0,0,0,.11,.043,pass);cut30('枕边 · 铅笔和票根','枕边 · 票根')
  rod([-.083,.054,.005],[.071,.118,.005],.005,0xb54b23,0,.005,12)
- rod([.071,.118,.005],[.084,.123,.005],.005,milk,0,.0002,10)
+ rod([.071,.118,.005],[.084,.123,.005],.005,milk,0,.0002,10);cut30('枕边 · 铅笔和票根','枕边 · 铅笔')
  end('枕边 · 铅笔和票根',3.502,.729,-2.075,-.48)
  function can(){
   rod([0,.001,0],[0,.119,0],.033,0xf9ac34,0,.033,18)
@@ -353,7 +358,11 @@ window.mianAtDusk=function(templates,Texture){
     box(w*f,(sill+top)*.5,-.039,size*.68,top-sill,.004,0x402320);
     if(size>.01)for(let j=0;j<=13;j++)box(w*f,top-.077-j*pitch,.045,size+.005,.012,.007,0x472129)
   }
-  if(!side)pulls29(w*.315,top,.059,H);
+  if(!side){
+    cut30('窗帘与挂杆','吉他窗 · 木百叶');
+    pulls29(w*.315,top,.059,H);
+    cut30('窗帘与挂杆','吉他窗 · 百叶拉绳')
+  }
   replace29(side?'侧窗 · 垂帘':'窗帘与挂杆');
   if(side){
    frame(.0478,.029,.5745,PI/2);
@@ -399,9 +408,11 @@ window.mianAtDusk=function(templates,Texture){
   finish29(label,3.681+x,1.572+y,-4.917,0,'poster')
  }
  // Hanging wire lights, faceted warm bulbs, little shadows on the return.
+ const trails30=new Map();
  const garlandLabel='星星灯 · 垂坠暖光';
- box(0,.008,-.005,1.785,.025,.041,0x714431,17);
+ box(0,.008,-.005,1.785,.025,.041,0x714431,17);cut30(garlandLabel,'星星灯 · 木条');
  for(let k=0;k<16;k++){
+  const first30=curtain29.length;
   const x=-.825+k*.110,steps=3+(k%3===0||k===11?1:0),L=.337+.118*(.51+.49*sin(k*2.35+.6));
   let a=[x,.009,0];
   rod([x,.008,0],[x,.008,.023],.006,brass,13,.006,7);
@@ -414,12 +425,17 @@ window.mianAtDusk=function(templates,Texture){
    rod([u,v-.015,w],[u,v-.026,w],.014,0xffdfb4,39,.004,6);
    curtain29.push([u,v-.014,w]);a=b
   }
+  const key='星星灯 · 垂线 '+(k+1);
+  cut30(garlandLabel,key);
+  trails30.set(key,curtain29.slice(first30))
  }
  end(garlandLabel,4.455,2.298,-3.998,-PI/2);
  // Small luminous paper stars scattered on the wardrobe panels.
+ let star30=0;
  for(const [x,y,r] of [[-.77,.34,.046],[-.63,.57,.038],[-.49,.15,.026],[-.14,.38,.036],[.15,.47,.034],[.64,.51,.043],[.81,.22,.036],[-.81,-.11,.037],[-.3,-.46,.04],[.25,-.225,.045],[.77,-.22,.032],[-.615,-.29,.024]]){
    const pt=k=>[x+r*(k%2?.43:1)*sin(k*PI/5+y),y+r*(k%2?.43:1)*cos(k*PI/5+y),.003];
-   for(let i=0;i<10;i++)face([[x,y,.006],pt(i),pt(i+1),[x,y,.006]],0xffef87,44)
+   for(let i=0;i<10;i++)face([[x,y,.006],pt(i),pt(i+1),[x,y,.006]],0xffef87,44);
+   cut30('衣柜 · 夜光小星星','夜光星星 · '+(++star30))
  }
  end('衣柜 · 夜光小星星',4.529,1.491,-4.016,-PI/2);
  // Square jackets, thin spines and the dark shadow gap inside the oak cubes.
@@ -433,12 +449,14 @@ window.mianAtDusk=function(templates,Texture){
    box(x,y+h*.5,depth-size*.485,t*.91,h,size*.97,sp(j),45);
    const val=j%3===0?0x20191f:0xedcda6;
    plate29(x,y+.063+.009*(j%4),depth+.0003,t*.31,.076+.023*cos(j*3.44),val);
-   plate29(x,y+h-.026,depth+.0004,t*.65,.011,sp(j+6))
+   plate29(x,y+h-.026,depth+.0004,t*.65,.011,sp(j+6));
+   const edge=x+t*.466,first=depth-size*.966,last=depth-.002;
+   face([[edge,y+.002,last],[edge,y+.002,first],[edge,y+h-.002,first],[edge,y+h-.002,last]],milk,49,art29(j%8))
   }
  }
  function jacket(x,y,z,a){
   box(x,y,z,.313,.312,.009,0x201823);
-  decal(x,y,z+.0048,.31,.309,art29(a))
+  decal(x,y,z+.0048,.31,.309,art29(a),49)
  }
  box(0,.4,-.166,.77,.775,.017,0x28161c,17);
  for(const x of [-.376,0,.376])box(x,.398,0,.026,.752,.346,0x905333,18);
@@ -447,11 +465,12 @@ window.mianAtDusk=function(templates,Texture){
   box(0,y+.01,.179,.778,.005,.007,0xcd8352,17)
  }
  box(0,.009,-.009,.71,.018,.297,0x62311f,17);
- collection(34,.328,-.349,.418,.142,.317);
- collection(30,.316,.025,.046,.133,.319);
- collection(7,.063,.023,.418,.096,.317);
- collection(9,.083,-.355,.046,.068,.317);
- jacket(.188,.575,.138,0);jacket(-.187,.203,.142,1);
+ cut30('唱片柜 · 四格橡木','唱片柜 · 空柜',0);
+ collection(34,.328,-.349,.418,.142,.317);cut30('唱片柜 · 四格橡木','唱片排 · 左上',34);
+ collection(30,.316,.025,.046,.133,.319);cut30('唱片柜 · 四格橡木','唱片排 · 右下',30);
+ collection(7,.063,.023,.418,.096,.317);cut30('唱片柜 · 四格橡木','唱片排 · 右上',7);
+ collection(9,.083,-.355,.046,.068,.317);cut30('唱片柜 · 四格橡木','唱片排 · 左下',9);
+ jacket(.188,.575,.138,0);cut30('唱片柜 · 四格橡木','唱片封套 · 01',0);jacket(-.187,.203,.142,1);cut30('唱片柜 · 四格橡木','唱片封套 · 02',0);
  const shelf=[3.304,.018,-.315];
  finish29('唱片柜 · 四格橡木',...shelf,PI);
  // Polycarbonate jewel cases with front inserts and separate hinge bands.
@@ -459,13 +478,13 @@ window.mianAtDusk=function(templates,Texture){
    frame(x,y,z,a,flat?-PI/2:0,flat?0:PI/2);
    box(0,0,0,.141,.124,.010,0x39303b);
    box(.005,0,.004,.13,.119,.0022,sp(i));
-   decal(.006,0,.0054,.122,.118,art29(i%8));
+   decal(.006,0,.0054,.122,.118,art29(i%8),49);
    box(-.065,0,.005,.01,.124,.0015,0x25212a);
    for(let v of [-1,1]){
      box(0,.061*v,.001,.141,.0028,.011,0xa39da0,13);
      box(.070*v,0,.001,.0018,.122,.011,0x837773,13)
    }
-   plate29(-.056,0,.0065,.0016,.121,0xbbb5ae)
+   plate29(-.056,0,.0065,.0016,.121,0xbbb5ae);cut30('CD · 透明盒与折叠眼镜','CD 盒 · 平放 '+(5-i))
  }
  for(let i=0;i<5;i++)jewel(-.286,.006+i*.012,-.038,.077*sin(i*3.7),true,4-i);
  for(let j=0;j<9;j++){
@@ -473,15 +492,18 @@ window.mianAtDusk=function(templates,Texture){
    frame(x,.071,-.042);
    box(0,0,0,.011,.141,.125,sp(3+j),45);
    box(-.004,0,.063,.0011,.141,.002,0xbfb6af,13);
-   plate29(0,.009,.063,.003,.072,sp(j+1));plate29(0,-.052,.063,.006,.009,milk)
+   plate29(0,.009,.063,.003,.072,sp(j+1));plate29(0,-.052,.063,.006,.009,milk);
+   frame(x+.00556,.071,-.042,PI/2);
+   decal(0,0,0,.121,.12,art29((j+3)%8),49);
+   cut30('CD · 透明盒与折叠眼镜','CD 盒 · 立放 '+(j+1))
  }
  // A cracked-open CD, including the spindle and the silver annulus.
  frame(.011,.004,-.078,.126);
- box(0,0,0,.145,.008,.125,0x43323e);
+ box(0,0,0,.145,.008,.125,0x43323e);cut30('CD · 透明盒与折叠眼镜','CD · 打开的托盘',0);
  rod([0,.003,0],[0,.005,0],.059,0xaaa9bd,46,.059,30);
  rod([0,.005,0],[0,.0056,0],.048,0x44646c,13,.048,28);
  rod([0,.0056,0],[0,.006,0],.016,0xd8cabb,13,.016,22);
- rod([0,.006,0],[0,.008,0],.008,coal,13,.008,15);
+ rod([0,.006,0],[0,.008,0],.008,coal,13,.008,15);cut30('CD · 透明盒与折叠眼镜','CD · 银色光盘',0);
  // Angular rose glasses, with folded temples.
  frame(-.196,.013,.091,-.62,-PI/2);
  for(let f of [-1,1]){
@@ -491,6 +513,7 @@ window.mianAtDusk=function(templates,Texture){
   path([[.065*f,.012,.002],[.06*f,.008,-.006],[-.041*f,-.01,-.009]],.0019,0xa25550,13)
  }
  path([[-.012,.009,.003],[0,.012,.004],[.012,.009,.003]],.0021,0xf6b997,13);
+ cut30('CD · 透明盒与折叠眼镜','眼镜 · 玫瑰金折叠款',0);
  finish29('CD · 透明盒与折叠眼镜',shelf[0],.81,shelf[2],PI);
  // Vintage oscillating fan. Its wire hoops are real geometry.
  box(0,.018,0,.188,.036,.137,0xe3b37d);
@@ -519,7 +542,7 @@ window.mianAtDusk=function(templates,Texture){
   box(i*.176,.127,0,.006,.232,.346,0xaf683c);
   box(0,.127,i*.17,.356,.232,.006,0xbe8051)
  }
- collection(29,.265,-.144,.019,.154,.314);
+ 
  for(let i of [-1,1]){
   frame(i*.177,.241,0,0,0,-i*.43);
   box(i*.073,0,0,.147,.005,.335,0xbe8555)
@@ -528,6 +551,8 @@ window.mianAtDusk=function(templates,Texture){
  frame(0,.241,-.17,0,-.176);
  box(0,.108,0,.352,.219,.006,0xa96a3a);
  decal(0,.142,.0039,.293,.135,[514,131,252,121]);
+ cut30('纸箱 · 还没有收好的唱片','纸箱 · 空箱',0);
+ frame();collection(29,.265,-.144,.019,.154,.314);cut30('纸箱 · 还没有收好的唱片','唱片排 · 纸箱',29);
  replace29('纸箱 · 还没有收好的唱片');
  if(!templates.has('纸箱 · 还没有收好的唱片'))throw Error('crate');
  artKeys29.add('纸箱 · 还没有收好的唱片');
@@ -564,6 +589,7 @@ window.mianAtDusk=function(templates,Texture){
     },[0x3e592a,0x677930,0x778043,0x365034][k%4])
  }
  desk29('吊兰 · 绘花陶盆');
+ let jar30=0,wax30=0;
  for(const [x,z,h,c] of [[.063,-.033,.143,0xa95d44],[.146,-.06,.175,0x82643f],[.226,-.033,.11,0x7e4644]]){
    const seg=(a,b,r,col,m=0,top=r)=>rod([x,a,z],[x,b,z],r,col,m,top,14);
    seg(0,.009,.037,0x583e38,13);
@@ -571,12 +597,12 @@ window.mianAtDusk=function(templates,Texture){
    seg(h-.013,h,.034,0x573228,17);seg(h-.017,h-.012,.033,brass,13);
    plate29(x,h*.52,z+.0402,.053,.042,0xd8b589);
    for(let v=0;v<3;v++)plate29(x,h*.52+.009-v*.009,z+.0404,[.033,.025,.017][v],.0025,0x502a22);
-   plate29(x-.023,h*.716,z+.033,.002,h*.27,0xeec28f,13)
+   plate29(x-.023,h*.716,z+.033,.002,h*.27,0xeec28f,13);cut30('储物罐 · 紫蜡烛','储物罐 · '+(++jar30))
  }
  for(const [x,z,h,c] of [[.264,.087,.077,0x70426e],[.2,.107,.051,0xad77a4],[.307,.014,.089,0x46264b]]){
     rod([x,0,z],[x,h,z],.028,c,0,.028,15);
     rod([x,h,z],[x,h+.001,z],.023,0xc996b6,0,.024,13);
-    rod([x,h,z],[x+.003,h+.009,z],.0016,coal)
+    rod([x,h,z],[x+.003,h+.009,z],.0016,coal);cut30('储物罐 · 紫蜡烛','紫蜡烛 · '+(++wax30))
  }
  desk29('储物罐 · 紫蜡烛');
  frame(-.048,.047,.047,.398);
@@ -588,10 +614,11 @@ window.mianAtDusk=function(templates,Texture){
    box(x,.042,y,.024,.002,.024,paint(j*3+2*k+3));
    for(const side of [-1,1])box(side*.042,y,x,.002,.024,.024,paint(2*k+j+side+2))
  }
+ cut30('魔方与两支签字笔','三阶魔方',0);
  for(let i=0;i<2;i++){
    frame(.056,.005,.087+.04*i,-.31+i*.58);
    rod([-.067,0,0],[.065,0,0],.0048,0x2d2020,13,.0048,9);
-   rod([.047,0,0],[.074,0,0],.0051,i?0x8369b5:0xe85329,0,.005,10)
+   rod([.047,0,0],[.074,0,0],.0051,i?0x8369b5:0xe85329,0,.005,10);cut30('魔方与两支签字笔',i?'签字笔 · 紫':'签字笔 · 橙')
  }
  desk29('魔方与两支签字笔');
  box(0,.007,0,.048,.014,.146,0x211e28);
@@ -601,7 +628,139 @@ window.mianAtDusk=function(templates,Texture){
  }
  end('电视遥控器',4.074,.592,-1.046,-1.29);
  const pressUniform29={value:press29(Texture)},dropLight29={value:[100,100,100]};
- function dress29(state){
+  // Soft linen. The rod, returns, two panels, blinds and pulls each have their own pivot.
+ // Coordinates follow the rear window, even if the owner has moved or scaled it.
+ const mount30='窗帘与挂杆';
+ const fabricParts30=[];
+ function accessory30(name,offset){
+   end(name,0,0,0);
+   entries.pop();
+   fabricParts30.push({name,offset})
+ }
+ rod([-.84,0,0],[.84,0,0],.012,0x653928,17,.012,12);
+ for(const side of [-1,1]){
+   const pin=(x,r,c)=>rod([side*x,0,0],[side*(x+.016),0,0],r,c,13,r,12);
+   pin(.820,.018,brass);pin(.839,.025,0x603525);pin(.854,.016,brass);
+   rod([side*.79,0,-.247],[side*.79,0,0],.009,0x754328,13,.009,8);
+   rod([side*.79,0,-.265],[side*.79,0,-.241],.025,brass,13,.025,12)
+ }
+ accessory30('吉他窗 · 胡桃木帘杆',[-.010,.811,.20]);
+ for(const side of [-1,1]){
+   const phase=side>0?.37:0;
+   const band=.365, tau=2*PI;
+   function linen(u,v){
+     const k=v>band?(v-band)/(1-band):(band-v)/band;
+     const w=.127+(v>band?.235:.165)*k**1.42;
+     const bulge=sin(PI*k),edge=.798+.025*bulge+.008*sin(v*5+phase);
+     const f=tau*(5*u+.055*sin(v*6+u*8+phase)+.083*(1-v)*sin(8*u+phase));
+     const depth=.011+.022*k+.007*bulge;
+     const fold=cos(f)+.114*cos(2*f+.4);
+     const sag=(.006+.014*(1-v))*(1-cos(tau*u*5))*.5+.012*(1-v)*sin(9*u+phase);
+     const x=side*(edge-u*w+.006*sin(f+.31)*k);
+     const y=-.721+1.47*v-sag-.011*sin(PI*u)*bulge;
+     const z=.048*(1-v)+.039*bulge+depth*fold+.05*(1-v)**4+.006*sin(9*u);
+     return [x-side*.66,y,z]
+   }
+   const W=60,H=32;
+   for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+     const u=i/W,v=j/H,U=(i+1)/W,V=(j+1)/H;
+     const hue=side===1?0xf0c9ae:0xf1ceb6;
+     const pts=[linen(u,v),linen(U,v),linen(U,V),linen(u,V)];
+     face(pts,hue,side===1?48:47,[u*1024,(1-V)*1024,1024/W,1024/H])
+   }
+   for(let i=0;i<=5;i++){
+     const [x,y,z]=linen(i/5,1);
+     const loop=Array.from({length:15},(_,k)=>[x,.788+.026*cos(tau*k/14),.022*sin(tau*k/14)]);
+     path(loop,.0027,0xc28b4d,13);
+     box(x,.754,z*.63,.015,.028,.012,0xaf7253)
+   }
+   const center=linen(.5,band);
+   for(const dy of [-.006,.006]){
+     const pts=Array.from({length:25},(_,k)=>[center[0]+.081*cos(tau*k/24),center[1]+dy+.009*cos(tau*k/24),.031+.033*sin(tau*k/24)]);
+     path(pts,.0059,0xc0874c,13)
+   }
+   for(let i=0;i<2;i++){
+     const a=[center[0]-side*.022,center[1],.063],b=[a[0]+side*(.012-.033*i),a[1]-.079-.034*i,.094];
+     path([a,[a[0]+.01*i,a[1]-.029,.078],b],.0034,0x966034);
+     const at=t=>[b[0]+.006*t,b[1]-.060*t,b[2]+.012*t];
+     rod(b,at(.22),.009,brass,13,.012,10);
+     rod(at(.22),at(1),.008,0xbd8147,0,.018,12)
+   }
+   accessory30(side===1?'吉他窗 · 右侧亚麻帘':'吉他窗 · 左侧亚麻帘',[-.01+side*.66,.023,.20])
+ }
+ // Split the procedural meshes once. Keep all surface attributes, including
+ // atlas UVs and material tags. Records remain batched until individually edited.
+ const pieces30=new Map(),optionalParts30=new Map();
+ function crop30(parent,start,stop,name){
+   const a=templates.get(parent).g.attributes;
+   const pos=a.position.array.slice(start*3,stop*3);
+   const lo=[Infinity,Infinity,Infinity],hi=lo.map(n=>-n);
+   for(let i=0;i<pos.length;i++){
+     let k=i%3;lo[k]=Math.min(lo[k],pos[i]);hi[k]=Math.max(hi[k],pos[i])
+   }
+   const offset=lo.map((n,i)=>(n+hi[i])*.5);
+   for(let i=0;i<pos.length;i++)pos[i]-=offset[i%3];
+   verts=pos;inks=a.tint.array.slice(start*4,stop*4);uvs=a.journalUV.array.slice(start*2,stop*2);
+   end(name,0,0,0);entries.pop();
+   if(artKeys29.has(parent))artKeys29.add(name);
+   return {name,offset}
+ }
+ function world30(src,off){
+   const [a,b,c,w]=src.q,[x,y,z]=off.map((n,i)=>n*src.s[i]);
+   const u=2*(b*z-c*y),v=2*(c*x-a*z),t=2*(a*y-b*x);
+   return [src.p[0]+x+w*u+b*t-c*v,src.p[1]+y+w*v+c*u-a*t,src.p[2]+z+w*t+a*v-b*u]
+ }
+ function stamp30(src,parts){
+   return parts.map(({name,offset},i)=>{
+     const child={...src,p:world30(src,offset),q:src.q.slice(),s:src.s.slice(),part:'prop',base:name,
+       id:i?src.id+'::linen'+i:src.id,name:!i&&src.name!==src.base?src.name:name};
+     if(i){child.action='';delete child.pin;delete child.pic;delete child.color;delete child.shots26}
+     return child
+   })
+ }
+ for(const [base,ranges] of cuts30){
+   const obj=templates.get(base);
+   if(!obj)continue;
+   let cursor=0;
+   const pieces=[];
+   for(const [name,last,n] of ranges){
+     const piece=crop30(base,cursor,last,name);
+     pieces.push(piece);
+     if(n){
+       const cnt=(last-cursor)/n,row=[];
+       for(let k=0;k<n;k++)row.push(crop30(name,k*cnt,(k+1)*cnt,name+' · '+String(k+1).padStart(2,'0')));
+       optionalParts30.set(name,row)
+     }
+     cursor=last
+   }
+   if(base===mount30)pieces.push(...fabricParts30);
+   if(base===garlandLabel){
+     for(const {name,offset} of pieces)if(trails30.has(name)){
+       trails30.set(name,trails30.get(name).map(p=>p.map((v,i)=>v-offset[i])))
+     }
+     optionalParts30.set(base,pieces)
+   }else pieces30.set(base,pieces)
+ }
+ // Reset-to-default in the inspector uses world transforms of each piece.
+ function rest30(src,parts){
+   for(const p of stamp30({...src,s:[1,1,1]},parts)){
+     const obj=templates.get(p.base);obj.p=p.p;obj.q=p.q;
+     if(optionalParts30.has(p.base))rest30(p,optionalParts30.get(p.base))
+   }
+ }
+ rest30(templates.get(garlandLabel),optionalParts30.get(garlandLabel));
+ for(const [key,parts] of pieces30)rest30(templates.get(key),parts);
+ function split30(state){
+   if(state.linen30)return;
+   state.items=state.items.flatMap(src=>{
+     if(src.asset||!pieces30.has(src.base))return [src];
+     return stamp30(src,pieces30.get(src.base))
+   });
+   state.linen30=1
+ }
+ const canDivide30=src=>!!src&&!src.asset&&optionalParts30.has(src.base);
+ const divide30=src=>canDivide30(src)?stamp30(src,optionalParts30.get(src.base)):[src];
+function dress29(state){
    if(state.decor29)return;
    const list=state.items;
    for(const rec of entries.slice(extras29)){
@@ -720,13 +879,21 @@ window.mianAtDusk=function(templates,Texture){
  function lights(items,objects){
   for(let [label,u,off] of [['床头灯 · 琥珀褶伞',bulbPos,.26],['床头小灯串 · 暖白',stringPos,-.092],[garlandLabel,dropLight29,-.21]]){
    let r=items.find(i=>i.base===label&&!i.hidden&&!i.asset),o=r&&objects.get(r.id)
-   if(o?.visible){let a=o.matrixWorld.elements;u.value=[a[12]+a[4]*off,a[13]+a[5]*off,a[14]+a[6]*off]}else u.value=[100,100,100]
+   if(o?.visible){let a=o.matrixWorld.elements;u.value=[a[12]+a[4]*off,a[13]+a[5]*off,a[14]+a[6]*off]}else if(label===garlandLabel){
+     let at=[0,0,0],count=0;
+     for(const item of items){
+       if(!trails30.has(item.base)||item.hidden||item.asset||!objects.get(item.id)?.visible)continue;
+       for(let j=0;j<3;j++)at[j]+=item.p[j];
+       count++
+     }
+     u.value=count?at.map(x=>x/count):[100,100,100]
+   }else u.value=[100,100,100]
   }
  }
  function halos(o,key){
   if(artKeys29.has(key))o.material.uniforms.journal=pressUniform29;
-  if(![garlandLabel,'床头小灯串 · 暖白','床头灯 · 琥珀褶伞'].includes(key))return
-  let list=key===garlandLabel?curtain29:key.includes('灯串')?bulbs:[[0,.305,0]],g=new Geo(),p=[],q=[]
+  if(!trails30.has(key)&&![garlandLabel,'床头小灯串 · 暖白','床头灯 · 琥珀褶伞'].includes(key))return
+  let list=trails30.get(key)||(key===garlandLabel?curtain29:key.includes('灯串')?bulbs:[[0,.305,0]]),g=new Geo(),p=[],q=[]
   for(let a of list)for(let [x,y] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){p.push(...a);q.push(x,y)}
   g.setAttribute('position',new Attr(new Float32Array(p),3));g.setAttribute('glowUV',new Attr(new Float32Array(q),2))
   const mat=new o.material.constructor({transparent:true,depthWrite:false,blending:2,uniforms:{radius:{value:list.length===1?.32:.116},dusk:o.material.uniforms.dusk},
@@ -735,7 +902,7 @@ window.mianAtDusk=function(templates,Texture){
   const glow=new o.constructor(g,mat);glow.raycast=()=>{};glow.frustumCulled=false;o.add(glow)
  }
  function arrange(state){
-  if(state.nook23){dress29(state);return}
+  if(state.nook23){dress29(state);split30(state);return}
   const list=state.items
   const item=key=>list.find(r=>r.id===key)||list.find(r=>r.base===key)
   const set=(key,p,a,s)=>{const r=item(key);if(!r||r.asset)return
@@ -760,9 +927,9 @@ window.mianAtDusk=function(templates,Texture){
   let throwRug=item('床尾 · 格纹流苏毯');if(throwRug)delete throwRug.color
   let mattress=item('床垫');if(mattress)mattress.color='#db9254'
   for(let r of entries.slice(0,extras29))if(!item(r.id))list.push(structuredClone(r))
-  state.nook23=1;dress29(state)
+  state.nook23=1;dress29(state);split30(state)
  }
- return {arrange,halos,lights,uniforms:{dropLight29,bedLamp:bulbPos,fairyPos:stringPos,journal:atlasUniform}}
+ return {arrange,canDivide30,divide30,halos,lights,uniforms:{dropLight29,bedLamp:bulbPos,fairyPos:stringPos,journal:atlasUniform}}
  // Draw the travel pinboard, original prints and little screens on one small atlas.
 function makeJournal(T){
  const can=document.createElement('canvas');can.width=1024;can.height=1024

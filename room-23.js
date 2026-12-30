@@ -361,7 +361,7 @@ function releaseAlbum26(obj){
 }
 function refreshAlbum26(obj,item,photos,Texture){
  if(item.asset)return;
- if(item.base.startsWith("窗边木相框 · ")){
+ if(item.base.startsWith("窗边木相框 · ")||/^(?:唱片封套 · |CD 盒 · |唱片排 · .+ · [0-9]+$)/.test(item.base)){
    const u=obj.material.uniforms;u.usePic.value=u.photo.value?3:0;return
  }
  if(item.base===instant26&&item.pic){obj.material.uniforms.usePic.value=2;return}
@@ -4912,7 +4912,14 @@ void main(){
  col=tint.rgb/255.;
  float t=time*.785398;
  float wind=.55*sin(t+.29)+.30*sin(2.*t-1.4)+.22*sin(3.*t+.68)+.074*sin(5.*t+.07);
- if(motion==1){
+ if(kind==47.||kind==48.){
+   float drop=1.-printUV.y;
+   float sw=smoothstep(.645,1.,drop);
+   float phase=(kind==47.?0.:1.39)+printUV.x*1.85;
+   p.x+=sw*(.009*wind+.006*sin(t*2.+phase));
+   p.z+=sw*(.014*wind+.008*sin(t*2.-phase));
+   p.y+=sw*.0035*sin(t*2.+phase);
+ }else if(motion==1){
    float h=clamp((.85-p.y)/1.63,0.,1.);
    p.z+=h*h*(.084+.09*wind+.025*sin(t*2.+4.*h+2.*p.x));
    p.x+=h*h*(.06*wind+.037*sin(4.*h+2.*t));
@@ -5060,7 +5067,7 @@ void main(){
   if(seam<.058&&abs(seam-.039)<.019-.018*abs(sin((q.x+q.y)*98.)))a=mix(tan,madder,.28);
   a*=.928+.104*noisePaper(u*18.)+.06*noisePaper(u*4.);
  }
- if(m==34.||m==35.||m==41.)a=texture2D(journal,printUV).rgb;
+ if(m==34.||m==35.||m==41.||m==49.)a=texture2D(journal,printUV).rgb;
  if(m==3.&&p.z< -4.9&&abs(N.z)>.8&&paintWall.b>paintWall.r){
    vec2 br=vec2(p.x/.327,p.y/.136);br.x+=mod(floor(br.y),2.)*.5;
    vec2 e=abs(fract(br)-.5);float mortar=smoothstep(.432,.495,max(e.y,e.x*.947));
@@ -5069,6 +5076,12 @@ void main(){
  if(ink.x>=0.){
    float lum=dot(a,vec3(.25,.6,.15));
    a=ink*(m==3.?1.:.26+.96*lum);
+ }
+ if(usePic==3 && m==49.){
+   vec2 sz=vec2(textureSize(photo,0));
+   float aspect=sz.y/max(sz.x,1.);
+   vec2 tile=(fract(printUV*4.)-.5)*(256./252.);
+   a=texture2D(photo,clamp(.5+tile*min(vec2(1.),vec2(aspect,1./max(.001,aspect))),0.,1.)).rgb;
  }
  if(usePic==3 && m==41.){
    vec2 inner=max(extent.xy-vec2(.033),vec2(.01));
@@ -5254,6 +5267,22 @@ void main(){
    color+=vec3(1.,.63,.256)*bloom*(.39+.61*exp(-dot(hot,hot)*50.))*power;
  }
  if(m==37.)color=vec3(1.92,.875,.207)*(.87+.13*N.x)*(1.-.58*dusk);
+ if(m==47.||m==48.){
+   float u=printUV.x, v=printUV.y;
+   float seam=min(u,1.-u);
+   float aa=max(.001,min(.016,fwidth(seam)));
+   float hem=1.-smoothstep(.047-aa,.047+aa,seam);
+   float trim=min(abs(seam-.065)*.27,abs(v-.034));
+   float braid=1.-smoothstep(.001,.0025+.28*aa,trim);
+   float piping=1.-smoothstep(.0009,.0017+.2*aa,min(abs(seam-.102)*.27,abs(v-.043)));
+   vec2 weave=printUV*vec2(325.,1330.);
+   float thread=.018*dot(sin(weave),1.-smoothstep(vec2(.4),vec2(3.),fwidth(weave)));
+   float pinch=.74+.26*smoothstep(0.,.093,abs(v-.36));
+   float bright=(.62+.38*abs(N.z))*(.87+.13*cos(u*31.416))*(.85+.15*u);
+   color=(color*.71+a*(vec3(.51,.345,.226)*day+vec3(.045,.046,.083)*dusk))*pinch*bright;
+   color*=mix(vec3(1.),vec3(.57,.26,.20),max(braid,piping*.94));
+   color*=1.+thread-.115*hem-.12*(1.-smoothstep(.016,.018,v));
+ }
  if(m==44.)color=vec3(1.26,1.17,.22)*(.82+.18*dusk);
  if(m==42.)color+=vec3(.17,.071,.021)*day;
  if(m==43.)color+=vec3(.21,.137,.059)*day;
