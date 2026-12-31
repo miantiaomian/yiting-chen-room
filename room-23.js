@@ -4642,7 +4642,7 @@ function pad27(start,base){
 }
 function g(root,pip,dip,pad,guide,width,dorsal,ring=false){
  // Soften the two hinge corners without moving the contact on the string.
- const thumb=width>10,radius=width*(thumb?.861:.852);
+ const thumb=width>10,radius=width*(arm28.right?(thumb?.847:.816):(thumb?.861:.852));
  const axis=pad.clone().sub(dip).normalize();
  const bend=(a,b,d,x,t)=>{
     const p=dt(b,a,x),q=dt(b,d,x);
@@ -4671,8 +4671,17 @@ function g(root,pip,dip,pad,guide,width,dorsal,ring=false){
  };
  path[0]=transition(.84);
  path.unshift(first,transition(.22),transition(.46),transition(.66));
- if(thumb&&arm28.right){widths[0]=1.43;widths[1]=1.31;padDepth[0]=1.39;padDepth[1]=1.25;padDepth[2]=1.12;}if(thumb&&!arm28.right){widths[0]=1.38;padDepth[0]=1.32;padDepth[1]=1.19;}widths.unshift(...(thumb?(arm28.right?[1.32,1.74,1.61,1.35]:[1.48,1.87,1.83,1.52]):[.78,1.03,1.22,1.195]));
- padDepth.unshift(...(thumb?(arm28.right?[1.15,1.45,1.37,1.21]:[1.37,1.81,1.64,1.37]):[.84,1.02,1.06,1.08]));
+ if(arm28.right){
+   if(thumb){
+     widths.splice(0,6,1.29,1.21,1.11,1.02,1.05,1.10);
+     padDepth.splice(0,6,1.26,1.19,1.13,1.05,1.03,1.01);
+   }else{
+     widths[2]*=.97;widths[3]*=.965;widths[6]*=1.03;
+     widths[9]*=1.04;padDepth[9]*=1.03;
+     padDepth[13]*=1.04;padDepth[14]*=1.07;
+   }
+ }if(thumb&&!arm28.right){widths[0]=1.38;padDepth[0]=1.32;padDepth[1]=1.19;}widths.unshift(...(thumb?(arm28.right?[1.24,1.56,1.55,1.43]:[1.48,1.87,1.83,1.52]):[.78,1.03,1.22,1.195]));
+ padDepth.unshift(...(thumb?(arm28.right?[1.09,1.34,1.41,1.36]:[1.37,1.81,1.64,1.37]):[.84,1.02,1.06,1.08]));
  colours.unshift(0xe29c80,0xe49c7c,0xe49f83,0xe39c81);
  sweep27(path,widths.map(v=>radius*v),padDepth.map(v=>radius*v*(thumb?1.02:.98)),guide,18,2,colours,1,0,radius,dorsal);
  bind28(root,pip,radius,thumb);digit28++;
@@ -4765,7 +4774,67 @@ g(Je(2+5*he,143+Ne*.37,-32-he*6),
  Je(-32+tt*10,157+tt*21+splay28,-5-tt*7-he*5),
  Je(-31+tt*14,156+tt*41+splay28,11-tt*26-he*7),
  j,10.75,W.clone().multiplyScalar(-1).addScaledVector(oe,-.5*tt))
-}if(_>0){let ze=function(ct){let $t=Pe[ct],Pt=N-$t.at,Yt=st.smoothstep,Ti=Yt(Pt,-.043,.064)*(1-Yt(Pt,.089,.274)),Vn=Yt(Pt,0,.073)*(1-Yt(Pt,.087,.284));return[$t.string,Ti,Vn,Yt(Pt,-.1,-.026)*(1-Yt(Pt,0,.025))]},Ee=1-_,Re=.28+U*1.92,Je=W.clone().multiplyScalar(ja(Re)).addScaledVector(oe,oi(Re)),Ne=oe.clone().multiplyScalar(ja(Re)).addScaledVector(W,-oi(Re)),he=be(0,-42,-2),ge=B(1,.32).addScaledVector(Ge,.085).addScaledVector(T,.105).sub(he);he.addScaledVector(ge,Ee).addScaledVector(Ne,.059*oi(No*Ee));let ce=st.smoothstep(Ee,0,.39)+st.smoothstep(F,0,.19),L=st.smoothstep(F,.07,1),C=oi(No*L);he.addScaledVector(Je,.034*ce+.066*C);let X=(ct,$t,Pt)=>he.clone().addScaledVector(Je,.001*ct).addScaledVector(j,.001*$t).addScaledVector(Ne,.001*Pt),te=kt(-103,-363,63),ne=kt(107,73.2,-40),K=z/1.12*(1-ue),Me=kt(-47+2.4*K,-375+1*K,89),de=st.smoothstep(Math.abs(K),.51,1),Ce=-2+53*K-Me.x,Ie=24.7+12*de+8.6*(clock26.raise29||0)-Me.z,O=kt(Ce,Math.sqrt(ne.lengthSq()-Ce*Ce-Ie*Ie),Ie).normalize(),Q=new ht().setFromUnitVectors(ne.clone().normalize(),O),me=new ht().setFromAxisAngle(O,-.34-.33*K-.15*J).multiply(Q),xe=(ct,$t,Pt)=>{let Yt=kt(ct,$t,Pt).sub(te).applyQuaternion(me).add(Me);return be(Yt.x,Yt.y,Yt.z)},ke=(ct,$t,Pt,Yt,Ti,Vn)=>dt(X(ct,$t,Pt),xe(Yt,Ti,Vn),L).addScaledVector(oe,C*.053).addScaledVector(W,-C*.049),H=(ct,$t,Pt)=>kt(ct,$t,Pt).normalize().applyQuaternion(me).applyQuaternion(V),fe=L*ue,Ae=1.9*oi(N*2.01),De=(ct,$t,Pt,Yt)=>dt(ct,be($t,Pt,Yt+Ae),fe),_e=De(ke(83,-44-24*U,29,-103,-363,63),-53,-371,83),le=De(ke(52,-15-9*U,8,-70,-330,75),-24,-334,86),Te=dt(dt(j,H(-.34,1,0),L),kt().addScaledVector(W,-.82).addScaledVector(j,.57),fe).normalize(),gt=w.clone().addScaledVector(E,.437).addScaledVector(T,.074).add(kt(0,.468,0)),lt=_e.clone().sub(le).normalize(),an=dt(B(1,.375),gt,M).sub(_e).normalize(),bn=dt(lt,an,.34).normalize(),Nn=_e.clone().addScaledVector(bn,.26),Wt=dt(Nn,gt,st.smoothstep(L,.5,1)),ji=dt(j,W,L).normalize();y(_e,sleeve25(Wt,w,T),ji,!0,sleeve25(We(1),w,T)),palm27([_e,dt(_e,le,.5),le,De(ke(41,-6,3,-46,-321,76),-8,-321,83),De(ke(38,0,-6,-29,-317,75),5,-309,78),De(ke(36,1,-13,-22,-314,72),11,-303,72)],[26,31,39,40,38,32],[17,20,20,18,15,9],Te,[xi,xi,xi,xh,xi],12);let js=[[4,-293,40],[-4,-324,47],[-9,-345,50],[-12,-357,54]];for(let ct=0;ct<4;ct++){let $t=-289-18.4*ct,Pt=27-ct*18,Yt=js[ct],Ti=[9.6,9.6,8.95,7.8][ct],Vn=ce*(1-ct*.08),[,wn,P,$]=ct<3?ze(ct+1):[5,0,0,0],se=-256-ct*20,re=Gr(Math.min(ct+(Fe?2:3),5),se),ee=(ct===3?48:33)-3*$+24*P-Ae*.6;g(De(ke(37,Pt,-7,-32-ct*4,$t-ct*1.43,77-ct*1.93),-10+ct*14,-286-11*ct,75-ct*3),De(ke(22+Vn*10,Pt,-28-Vn*7,-3-ct*3.7,$t-3-ct*3.4,77-ct*2.7-ct*J*1.9),6+13*ct-wn*2,se-4-4*wn,75-4*ct+10*P),De(ke(-5+Vn*24,Pt+1,-30-Vn*21,13-ct*2.6,$t-4-ct*4.45,59-ct*1.2-ct*J*1.7),re+10-12*wn+(ct===3?10:0),se+4-5*wn,52+13*P),De(ke(-29+ct*1.7+Vn*32,Pt+3,-13-Vn*46,Yt[0]+ct*J*1.8,Yt[1],Yt[2]+ct*J*1.3),re+3-22*wn+(ct===3?3:0),se-9*wn,ee),dt(j,H(0,1,0),L).normalize(),Ti,dt(dt(Je.clone().negate(),H(1,0,.36),L),W,fe).normalize(),ct===2)}pad27(dt(_e,le,.32),De(ke(56,2,19,-63,-305,68),-37,-323,75));let[Kt,$n,Es,Mn]=ze(0),As=Gr(Kt,-226)+$n*16-4;if(g(De(ke(57,1,21,-61,-301,64),-38,-317,76),De(ke(35,27,32,-42,-279,54),-51,-282,58),De(ke(10,32,33+ce*9,-21,-277,48),As*.65-13,-250,45+Es*6),De(ke(-10,35,27+ce*24,-2,-280,40),As,-227+$n*4,33+Es*12-Mn*3-Ae*.6),dt(j,H(0,0,1),L).normalize(),10.6,dt(dt(Ne,H(-.61,.79,.42),L),W.clone().negate(),fe).normalize()),L>.87&&ue<.48){ const rim28=[[-10,45],[-8,47],[-3,48],[5,48],[9,46],[10,42],[8,36],[5,25],[4,23],[3,23],[-5,33],[-10,39],[-11,43]];
+}if(_>0){let ze=function(ct){let $t=Pe[ct],Pt=N-$t.at,Yt=st.smoothstep,Ti=Yt(Pt,-.043,.064)*(1-Yt(Pt,.089,.274)),Vn=Yt(Pt,0,.073)*(1-Yt(Pt,.087,.284));return[$t.string,Ti,Vn,Yt(Pt,-.1,-.026)*(1-Yt(Pt,0,.025))]},Ee=1-_,Re=.28+U*1.92,Je=W.clone().multiplyScalar(ja(Re)).addScaledVector(oe,oi(Re)),Ne=oe.clone().multiplyScalar(ja(Re)).addScaledVector(W,-oi(Re)),he=be(0,-42,-2),ge=B(1,.32).addScaledVector(Ge,.085).addScaledVector(T,.105).sub(he);he.addScaledVector(ge,Ee).addScaledVector(Ne,.059*oi(No*Ee));let ce=st.smoothstep(Ee,0,.39)+st.smoothstep(F,0,.19),L=st.smoothstep(F,.07,1),C=oi(No*L);he.addScaledVector(Je,.034*ce+.066*C);let X=(ct,$t,Pt)=>he.clone().addScaledVector(Je,.001*ct).addScaledVector(j,.001*$t).addScaledVector(Ne,.001*Pt),te=kt(-103,-363,63),ne=kt(107,73.2,-40),K=z/1.12*(1-ue),Me=kt(-47+2.4*K,-375+1*K,89),de=st.smoothstep(Math.abs(K),.51,1),Ce=-2+53*K-Me.x,Ie=24.7+12*de+8.6*(clock26.raise29||0)-Me.z,O=kt(Ce,Math.sqrt(ne.lengthSq()-Ce*Ce-Ie*Ie),Ie).normalize(),Q=new ht().setFromUnitVectors(ne.clone().normalize(),O),me=new ht().setFromAxisAngle(O,-.34-.33*K-.15*J).multiply(Q),xe=(ct,$t,Pt)=>{let Yt=kt(ct,$t,Pt).sub(te).applyQuaternion(me).add(Me);return be(Yt.x,Yt.y,Yt.z)},ke=(ct,$t,Pt,Yt,Ti,Vn)=>dt(X(ct,$t,Pt),xe(Yt,Ti,Vn),L).addScaledVector(oe,C*.053).addScaledVector(W,-C*.049),H=(ct,$t,Pt)=>kt(ct,$t,Pt).normalize().applyQuaternion(me).applyQuaternion(V),fe=L*ue,Ae=1.9*oi(N*2.01),De=(ct,$t,Pt,Yt)=>dt(ct,be($t,Pt,Yt+Ae),fe),_e=De(ke(83,-44-24*U,29,-103,-363,63),-53,-371,83),le=De(ke(52,-15-9*U,8,-70,-330,75),-27,-339,81),Te=dt(dt(j,H(-.34,1,0),L),kt().addScaledVector(W,-.70).addScaledVector(j,.56).addScaledVector(oe,.44),fe).normalize(),gt=w.clone().addScaledVector(E,.437).addScaledVector(T,.074).add(kt(0,.468,0)),lt=_e.clone().sub(le).normalize(),an=dt(B(1,.375),gt,M).sub(_e).normalize(),bn=dt(lt,an,.34).normalize(),Nn=_e.clone().addScaledVector(bn,.26),Wt=dt(Nn,gt,st.smoothstep(L,.5,1)),ji=dt(j,W,L).normalize();y(_e,sleeve25(Wt,w,T),ji,!0,sleeve25(We(1),w,T)),palm27([_e,dt(_e,le,.5),le,De(ke(41,-6,3,-46,-321,76),-14,-325,78),
+ De(ke(38,0,-6,-29,-317,75),-5,-314,74),
+ De(ke(36,1,-13,-22,-314,72),1,-308,69)],
+ [26,31,39,40,38,32],[17,20,20,18,15,9],Te,[xi,xi,xi,xh,xi],12);
+ // Roll the metacarpals across the palm. Each knuckle gets its own origin
+ // and bend plane; the tip, not the palm, determines string contact.
+ const roots30=[[-17,-290,86],[-1,-307,70],[12,-325,61],[21,-342,55]];
+ const poles30=[[5,-263,84],[25,-292,53],[40,-316,44],[43,-335,49]];
+ const links30=[[36.5,23,17.8],[36,22.5,17],[33,20.5,16],[27,17,14]];
+ const pick30=[[[ -32,-289,77],[-3,-292,77],[13,-293,59],[4,-293,40]],
+ [[-36,-309,73],[-9,-318,64],[7,-322,46],[-6,-323,39]],
+ [[-40,-327,68],[-12,-339,56],[4,-342,41],[-11,-342,35]],
+ [[-45,-344,63],[-21,-355,54],[-10,-359,42],[-21,-355,36]]];
+ for(let ct=0;ct<4;ct++){
+   const [,pull,lift,pre]=ct<3?ze(ct+1):[5,0,0,0];
+   const idx=Math.min(ct+(Fe?2:3),5),se=-256-ct*26;
+   const target=Gr(idx,se);
+   const root=kt(...roots30[ct]),pole=kt(...poles30[ct]);
+   const reach=pull;
+   const p3=ct===3?kt(24,-333,41):kt(target+2.8-14*reach,se-6.5*reach,32-4.7*pre+15*lift-.55*Ae);
+   root.y+=reach*1.8;root.z+=lift*2.1;
+   pole.z+=lift*2.3;
+   const [l1,l2,l3]=links30[ct];
+   const along=p3.clone().sub(root),dist=Math.max(.01,along.length());along.normalize();
+   const normal=pole.sub(root);
+   normal.addScaledVector(along,-normal.dot(along)).normalize();
+   // Solve the last two links as a flexed pair, then unfold to the distal joint.
+   const curl=st.clamp((l1+l2+l3-dist)/41,0,1);
+   const theta=.255+.79*curl;
+   const span2=l2*l2+l3*l3+2*l2*l3*Math.cos(theta);
+   const a=st.clamp((dist*dist+l1*l1-span2)/(2*dist),-l1,l1);
+   const p1=root.clone().addScaledVector(along,a).addScaledVector(normal,Math.sqrt(Math.max(0,l1*l1-a*a)));
+   const next=p3.clone().sub(p1),length=Math.max(.01,next.length());next.normalize();
+   const tangent=normal.clone().multiplyScalar(along.dot(next)).addScaledVector(along,-normal.dot(next));
+   const b=st.clamp((length*length+l2*l2-l3*l3)/(2*length),-l2,l2);
+   const p2=p1.clone().addScaledVector(next,b).addScaledVector(tangent,Math.sqrt(Math.max(0,l2*l2-b*b)));
+   const Pt=27-ct*18,Vn=ce*(1-ct*.08);
+   const joint=(which,carry,p)=>{
+     const xyz=pick30[ct][which];
+     const roll=ct===0?0:ct*J;
+     const point=ke(...carry,xyz[0]+(which===3?roll*1.5:0),xyz[1],xyz[2]+(which===0?0:which===3?roll:roll*-.9));
+     return De(point,p.x,p.y,p.z);
+   };
+   const mcp=joint(0,[37,Pt,-7],root);
+   const pip=joint(1,[22+Vn*10,Pt,-28-Vn*7],p1);
+   const dip=joint(2,[-5+Vn*24,Pt+1,-30-Vn*21],p2);
+   const tip=joint(3,[-29+ct*1.7+Vn*32,Pt+3,-13-Vn*46],p3);
+   const back=dt(dt(Je.clone().negate(),H(1,0,.36),L),W,fe).normalize();
+   g(mcp,pip,dip,tip,dt(j,H(0,1,0),L).normalize(),[9.55,9.63,8.96,7.72][ct],back,ct===2)
+ }
+ // The thumb opposes the other fingers from the heel of the palm.
+ // Flex mostly at the basal joint, with a small lag at the tip.
+ const [Kt,drive,lift,prep]=ze(0);
+ const bass=Gr(Kt,-228),swing=drive*12;
+ const follow=(bass+27)*.58+swing*.69;
+ pad27(dt(_e,le,.32),De(ke(56,2,19,-63,-305,68),-34,-326,74));
+ if(g(De(ke(57,1,21,-61,-301,64),-39+follow*.29,-313,66),
+   De(ke(35,27,32,-42,-279,54),-43+follow*.58,-285,50+lift*2),
+   De(ke(10,32,33+ce*9,-21,-277,48),-36+follow,-256,42.5+lift*5),
+   De(ke(-10,35,27+ce*24,-2,-280,40),bass-2.8+swing,-228+drive*3,33.5+lift*10-prep*3.1-.55*Ae),
+   dt(j,H(0,0,1),L).normalize(),10.6,dt(dt(Ne,H(-.61,.79,.42),L),W.clone().negate(),fe).normalize()),L>.87&&ue<.48){ const rim28=[[-10,45],[-8,47],[-3,48],[5,48],[9,46],[10,42],[8,36],[5,25],[4,23],[3,23],[-5,33],[-10,39],[-11,43]];
  const plate=(ax,az,sg)=>xe(ax,-287-(ax+3)*.4+sg*.55,az);
  const faces=[-1,1].map(side=>rim28.map(([x,z])=>plate(x,z,side)));
  const silver=0xe1d3ac;
