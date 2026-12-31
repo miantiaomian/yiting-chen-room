@@ -4824,16 +4824,18 @@ g(Je(2+5*he,143+Ne*.37,-32-he*6),
    const back=dt(dt(Je.clone().negate(),H(1,0,.36),L),W,fe).normalize();
    g(mcp,pip,dip,tip,dt(j,H(0,1,0),L).normalize(),[9.55,9.63,8.96,7.72][ct],back,ct===2)
  }
- // The thumb opposes the other fingers from the heel of the palm.
- // Flex mostly at the basal joint, with a small lag at the tip.
+ // Keep the bass pluck just ahead of the index finger, allowing clearance
+ // when the thumb crosses to an inner string. Dimensions are in millimetres.
  const [Kt,drive,lift,prep]=ze(0);
- const bass=Gr(Kt,-228),swing=drive*12;
- const follow=(bass+27)*.58+swing*.69;
- pad27(dt(_e,le,.32),De(ke(56,2,19,-63,-305,68),-34,-326,74));
- if(g(De(ke(57,1,21,-61,-301,64),-39+follow*.29,-313,66),
-   De(ke(35,27,32,-42,-279,54),-43+follow*.58,-285,50+lift*2),
-   De(ke(10,32,33+ce*9,-21,-277,48),-36+follow,-256,42.5+lift*5),
-   De(ke(-10,35,27+ce*24,-2,-280,40),bass-2.8+swing,-228+drive*3,33.5+lift*10-prep*3.1-.55*Ae),
+ const cross31=st.smoothstep(Kt,0,2);
+ const contact31=-248+7*cross31+2*drive;
+ const bass=Gr(Kt,contact31),swing=drive*11;
+ const follow=(bass+27)*.67+swing*.66;
+ pad27(dt(_e,le,.32),De(ke(56,2,19,-58,-306,68),-34,-326,74));
+ if(g(De(ke(57,1,21,-52,-299,62),-39+follow*.36,-313+3*cross31,66),
+   De(ke(35,27,32,-35,-284,53),-43+follow*.65,-294+5*cross31,52+lift*2),
+   De(ke(10,32,33+ce*9,-18,-280,48),-37+follow,-270+6*cross31,47+lift*5),
+   De(ke(-10,35,27+ce*24,-2,-280,40),bass-2.8+swing,contact31,33.5+lift*10-prep*3.1-.55*Ae),
    dt(j,H(0,0,1),L).normalize(),10.6,dt(dt(Ne,H(-.61,.79,.42),L),W.clone().negate(),fe).normalize()),L>.87&&ue<.48){ const rim28=[[-10,45],[-8,47],[-3,48],[5,48],[9,46],[10,42],[8,36],[5,25],[4,23],[3,23],[-5,33],[-10,39],[-11,43]];
  const plate=(ax,az,sg)=>xe(ax,-287-(ax+3)*.4+sg*.55,az);
  const faces=[-1,1].map(side=>rim28.map(([x,z])=>plate(x,z,side)));
